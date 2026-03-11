@@ -3,6 +3,7 @@ import { UserService } from './user.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import * as svgCaptcha from 'svg-captcha';
+import { ApiBearerAuth, ApiOperation, ApiTags,ApiParam } from '@nestjs/swagger';
 
 // 版本控制
 // @Controller({
@@ -99,5 +100,15 @@ export class UserController {
   @Post()
   create(@Body() createUserDto: CreateUserDto) {
     return this.userService.create(createUserDto);
+  }
+
+  //设置接口描述
+  @Get(':id')
+  @ApiParam({name: 'id', description: '用户id',required: true,type: 'number'})
+  findId(@Param('id') id: string) {    
+    return {
+      code:200,
+      id: id,
+    };
   }
 }

@@ -8,6 +8,8 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { join } from 'path';
 import {ChangeToResponseInterceptor} from './common/response'
 import { HttpFilter } from './common/filter'
+import {RoleGuard} from './guard/role/role.guard'
+import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 
 // 白名单
 // const whiteList = ['/list'];  
@@ -39,7 +41,7 @@ async function bootstrap() {
   // }));
 
   // 允许跨域
-  // app.use(cors());
+  app.use(cors());
   
   // 使用全局中间件
   // app.use(MiddleWareAll);
@@ -60,8 +62,14 @@ async function bootstrap() {
   // app.useGlobalFilters(new HttpFilter())
 
   // 使用全局验证管道
-  app.useGlobalPipes(new ValidationPipe())
+  // app.useGlobalPipes(new ValidationPipe())
 
+  // 使用守卫
+  // app.useGlobalGuards(new RoleGuard())
+
+  const options = new DocumentBuilder().setTitle('Nestjs接口文档').setDescription('跟着视频教程敲的学习代码').setVersion('1.0').build();
+  const document = SwaggerModule.createDocument(app, options);
+  SwaggerModule.setup('api-docs', app, document);
   await app.listen(3000);
 }
 bootstrap();
